@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leaseweb VPS Manager</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Leaseweb publicCloud</p>
+        <h1>VPS Manager</h1>
+      </div>
+      <button id="refresh-button" class="button button-secondary" type="button">Refresh</button>
+    </header>
+
+    <main class="layout">
+      <section class="toolbar" aria-label="VPS filters">
+        <label class="field">
+          <span>State</span>
+          <select id="state-filter">
+            <option value="">All states</option>
+            <option value="RUNNING">Running</option>
+            <option value="STOPPED">Stopped</option>
+            <option value="STARTING">Starting</option>
+            <option value="STOPPING">Stopping</option>
+          </select>
+        </label>
+        <label class="field field-grow">
+          <span>Search</span>
+          <input id="search-filter" type="search" placeholder="ID, reference, IP, region">
+        </label>
+        <button id="clear-filters-button" class="button button-secondary" type="button">Clear</button>
+      </section>
+
+      <section class="table-panel" aria-labelledby="vps-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="vps-heading">VPS Instances</h2>
+            <p id="list-status">Loading instances...</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Reference</th>
+                <th>Status</th>
+                <th>Region</th>
+                <th>Package</th>
+                <th class="actions-column">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vps-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          No VPS instances matched the current filters.
+        </div>
+      </section>
+    </main>
+
+    <dialog id="details-dialog" class="modal">
+      <form method="dialog" class="modal-shell">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Instance details</p>
+            <h2 id="details-title">VPS</h2>
+          </div>
+          <button class="icon-button" type="submit" aria-label="Close details">x</button>
+        </header>
+        <div id="details-summary" class="detail-grid"></div>
+        <pre id="details-json" class="json-view"></pre>
+      </form>
+    </dialog>
+
+    <dialog id="reinstall-dialog" class="modal">
+      <form id="reinstall-form" class="modal-shell">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Reinstall</p>
+            <h2 id="reinstall-title">Choose an image</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close reinstall">x</button>
+        </header>
+        <div id="image-list" class="image-list"></div>
+        <label class="confirm-row">
+          <input id="reinstall-confirm" type="checkbox">
+          <span>I understand this will recreate the VPS with the selected image.</span>
+        </label>
+        <footer class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+          <button id="reinstall-submit" class="button button-danger" type="submit" disabled>Reinstall</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div id="notice-region" class="notice-region" aria-live="polite"></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "leaseweb-manage",
+  "version": "1.0.0",
+  "description": "Small Express dashboard for managing Leaseweb VPS instances.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js && node --check leaseweb.js && node --check public/app.js"
+  },
+  "keywords": [
+    "leaseweb",
+    "vps",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
